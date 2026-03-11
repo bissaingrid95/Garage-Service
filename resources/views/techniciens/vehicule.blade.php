@@ -1,48 +1,61 @@
+@extends('layouts.app')
 
+@section('title', 'Véhicules')
 
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gestion des Véhicules</h2>
+    <a href="{{ route('vehicules.create') }}" class="btn btn-success">+ Ajouter un véhicule</a>
+</div>
 
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Immatriculation</th>
+                    <th>Marque</th>
+                    <th>Modèle</th>
+                    <th>Année</th>
+                    <th>Énergie</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($vehicules as $vehicule)
+                    <tr>
+                        <td><strong>{{ $vehicule->immatriculation }}</strong></td>
+                        <td>{{ $vehicule->marque ?? '-' }}</td>
+                        <td>{{ $vehicule->modele ?? '-' }}</td>
+                        <td>{{ $vehicule->annee ?? '-' }}</td>
+                        <td>
+                            @if ($vehicule->energie)
+                                <span class="badge bg-info">{{ $vehicule->energie }}</span>
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td>
+                            <a href="{{ route('vehicules.show', $vehicule) }}" class="btn btn-sm btn-info btn-custom">Voir</a>
+                            <a href="{{ route('vehicules.edit', $vehicule) }}" class="btn btn-sm btn-warning btn-custom">Éditer</a>
+                            <form action="{{ route('vehicules.destroy', $vehicule) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger btn-custom" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Aucun véhicule trouvé</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 
-<form action="" method="post">
-
-   <div>
-     <label for="immatriculation">Immatriculation</label>
-    <input type=""name="immatriculation" id="immatriculation" placeholder="saisir l'immatriculation">
-   </div>
-
-   <div>
-     <label for="marque">Marque</label>
-    <input type="text"name="marque" id="marque" placeholder="saisir la marque">
-   </div>
-   <div>
-     <label for="modele">Modèle</label>
-    <input type="text"name="modele" id="modele" placeholder="saisir le modèle">
-   </div>
-   <div>
-     <label for="couleur">Couleur</label>
-    <input type="text"name="couleur" id="couleur" placeholder="saisir la couleur">
-   </div>
-   <div>
-     <label for="kilometrage">Kilométrage</label>
-    <input type="text"name="kilometrage" id="kilometrage" placeholder="saisir le kilométrage">
-   </div>
-   <div>
-     <label for="annee">Année</label>
-    <input type="number"name="annee" id="annee" placeholder="saisir l'année">
-   </div>
-   <div>
-     <label for="carrosserie">Carrosserie</label>
-    <input type="text"name="carrosserie" id="carrosserie" placeholder="saisir la carrosserie">
-   </div>
-   <div>
-     <label for="energie">Énergie</label>
-    <input type="text"name="energie" id="energie" placeholder="saisir l'énergie">
-   </div>
-     <label for="boite">Boîte de vitesse</label>
-    <input type="text"name="boite" id="boite" placeholder="saisir la boîte de vitesse">
-   </div>
-
-   </div>
-   
-   <button type="submit">soumettre</button>
-
-</form>
+<div class="mt-4">
+    {{ $vehicules->links() }}
+</div>
+@endsection

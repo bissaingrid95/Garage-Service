@@ -6,16 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('vehicules', function (Blueprint $table) {
             $table->id();
-            $table->string('immatriculation')->unique()->required();
-            $table->string('marque'); 
-            $table->string('modele');
+            $table->string('immatriculation')->unique();
+            $table->string('marque')->nullable();
+            $table->string('modele')->nullable();
             $table->string('couleur')->nullable();
             $table->smallInteger('annee')->nullable();
             $table->integer('kilometrage')->nullable();
@@ -23,17 +20,9 @@ return new class extends Migration
             $table->string('energie')->nullable();
             $table->string('boite')->nullable();
             $table->timestamps();
-
-
-
-
-
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('vehicules');

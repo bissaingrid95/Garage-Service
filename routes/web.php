@@ -1,10 +1,19 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\VehiculesController;
+use App\Http\Controllers\TechniciensController;
+use App\Http\Controllers\ReparationController;
 
 Route::get('/', function () {
     return view('welcome');
-});
- Route::get('/techniciens/technicien', function(){
-    return view('techniciens.technicien');
- })->name('create.tech');
+})->name('home');
+
+// Routes pour les véhicules
+Route::resource('vehicules', VehiculesController::class);
+
+// Routes pour les techniciens
+Route::resource('techniciens', TechniciensController::class);
+
+// Routes pour les réparations
+Route::resource('reparations', ReparationController::class);

@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('techniciens', function (Blueprint $table) {
@@ -16,14 +13,10 @@ return new class extends Migration
             $table->string('nom');
             $table->string('prenom');
             $table->string('specialite')->nullable();
-            $table->timestamp('');
+            $table->timestamps();
         });
-
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('techniciens');
